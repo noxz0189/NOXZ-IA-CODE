@@ -64,6 +64,16 @@ exportación de proyectos. No renderiza video, audio ni modelos 3D por sí sola.
 Consulta [`NOX-CODE-v0.2.0/README.md`](NOX-CODE-v0.2.0/README.md) para más detalles
 de configuración, despliegue y límites funcionales.
 
+Para activar una IA compatible con OpenAI, cambia `AI_MODE=demo` a
+`AI_MODE=openai` y configura `AI_API_KEY`, `AI_BASE_URL` y `AI_MODEL` en el
+`.env` del servidor. Las llamadas pueden tener costo si se usa un proveedor
+externo; para evitar gastos, mantén modo demo o conecta un servidor local
+compatible. Las claves nunca se muestran en el navegador.
+
+El estudio FastAPI permite editar y versionar historias, personajes, escenas y
+continuidad. La interfaz de medios indica qué está disponible; imágenes,
+voz, música, animación y generación de MP4 todavía no están implementados.
+
 Pruebas de FastAPI, desde `NOX-CODE-v0.2.0/`:
 
 ```bash
