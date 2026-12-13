@@ -1,34 +1,22 @@
-# NOX CODE — siguientes etapas
+# NOX CODE — estado y siguientes etapas
 
-## v0.3 — Cerebro y memoria
-- Mejorar memoria de proyecto y biblia de personajes.
-- Recuperar proyectos y editar escenas.
-- Validación de salida del modelo y reintentos.
-- Presupuestos por solicitud y límites de uso.
+## Disponible en esta fase
+- Proveedor de texto compatible con OpenAI por `AI_API_KEY`, `AI_BASE_URL` y `AI_MODEL`, sin claves en el cliente.
+- Modo demo local claramente marcado; no hace llamadas de red ni pretende ser IA.
+- Generar, continuar, revisar y ampliar historias con el contexto del proyecto.
+- Proyectos SQLite, edición de historia/personajes/escenas, snapshots y restauración de versiones.
+- Exportación JSON/Markdown y subtítulos SRT aproximados.
+- Contrato `MediaAdapter` y listado explícito de capacidades disponibles y pendientes.
+- Login administrativo, cookie firmada, CSRF, control opcional `APP_ORIGIN` y cabeceras básicas.
 
-## v0.4 — Preproducción visual
-- Generación de prompts por plano.
-- Fichas visuales de personajes y escenarios.
-- Referencias de vestuario, paleta, iluminación y cámara.
-- Exportar paquetes de prompts por escena.
+## Pendiente: producción multimedia real
 
-## v0.5 — Audio
-- Integrar proveedor TTS para voces.
-- Generar o seleccionar música con licencia.
-- Sincronizar subtítulos a partir de marcas de tiempo reales.
-- Mezclar audio respetando niveles y derechos.
+No hay un proveedor de generación de imágenes, voz, música, efectos, animación ni video conectado. `app/media/base.py` define el límite que debe implementar cada adaptador y `app/media/registry.py` comunica el estado; no se crean recursos falsos ni archivos MP4 de muestra. Para completar cada integración se necesita seleccionar un modelo/proveedor, revisar licencia, hardware, formatos, almacenamiento, límites y costos.
 
-## v0.6 — Video y 3D
-- Adaptadores para proveedores de generación de video.
-- Cola de trabajos asíncronos y consulta de estado.
-- Render por clips y ensamblado.
-- Alternativa Blender/3D si se dispone de un entorno compatible.
-- Exportación MP4 y control de relación de aspecto.
+Subtítulos SRT se calculan aproximadamente por escena y duración indicada; aún no se sincronizan con audio. Videos de duración arbitraria requieren una cola de trabajos, procesamiento por segmentos, almacenamiento y ensamblado/validación antes de ofrecer exportación MP4.
 
-## Seguridad antes de abrir a otras personas
-- Sustituir el login simple por proveedor de identidad robusto o hash de contraseña con Argon2.
-- Persistir sesiones/CSRF en almacenamiento compartido si hay varias instancias.
-- Añadir protección CSRF formal, rate limiting distribuido, HTTPS obligatorio y cabeceras de seguridad.
-- Backups cifrados, política de retención y gestión de secretos.
-- Añadir autorización por rol si se incorporan cuentas VIP.
-- Revisión de dependencias y pruebas de penetración autorizadas.
+## Seguridad y operación pendientes
+- Login es para un solo administrador; rate limiting y CSRF viven en memoria y no se comparten entre instancias.
+- No existe recuperación de contraseña, gestión de usuarios/roles, backup automatizado ni cifrado de base de datos.
+- Antes de publicar en Internet: HTTPS obligatorio, `COOKIE_SECURE=true`, secreto aleatorio, política de backups, límites de consumo del proveedor y revisión de seguridad independiente.
+- Los prompts y el texto enviados a una IA externa abandonan este servidor; usa un proveedor local si el contenido no debe salir de tu equipo.
