@@ -1,40 +1,72 @@
 # NOX CODE
 
-NOX CODE is a local, single-administrator web app for creating story premises, scripts and storyboards.
+Este repositorio conserva dos aplicaciones independientes: la aplicación Node.js
+original en la raíz y el proyecto Python/FastAPI v0.2.0 completo en
+[`NOX-CODE-v0.2.0/`](NOX-CODE-v0.2.0/). Cada una se instala, ejecuta y prueba
+por separado; no comparten servidor ni base de datos. El archivo
+[`NOX-CODE-v0.2.0-completo.zip`](NOX-CODE-v0.2.0-completo.zip) se conserva como
+archivo original.
 
-## Features
+## Aplicación Node.js (raíz)
 
-- First-run private administrator setup
-- Password hashing with salted scrypt
-- SQLite local database
-- Project management
-- Local deterministic story and scene generation
-- Editable script and storyboard fields
-- JSON, Markdown and print/PDF export
-- Responsive interface
-
-The app does not require API keys or paid services.
-
-## Run locally
-
-Requirements: Node.js 22 or newer.
+Requiere Node.js 22 o posterior.
 
 ```bash
 npm install
 npm start
 ```
 
-Open `http://localhost:3000` and create the administrator password from the setup screen.
-
-To choose a database location or port:
+Abre <http://localhost:3000> y crea la contraseña del administrador desde la
+pantalla inicial. Para configurar la ubicación de la base de datos o el puerto:
 
 ```bash
 cp .env.example .env
 NOX_PORT=3000 NOX_DB_PATH=./data/nox.db npm start
 ```
 
-## Tests
+La aplicación ofrece gestión de proyectos, generación local de historias y
+escenas, edición de guion y storyboard, y exportación JSON, Markdown e impresión
+/PDF. No requiere claves de API ni servicios de pago.
+
+Pruebas de Node.js, desde la raíz:
 
 ```bash
 npm test
+```
+
+## Aplicación Python/FastAPI
+
+Requiere Python 3.11 o posterior. Ejecuta los comandos desde
+`NOX-CODE-v0.2.0/`:
+
+```bash
+cd NOX-CODE-v0.2.0
+python -m venv .venv
+# macOS/Linux:
+source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+cp .env.example .env
+```
+
+Configura en `.env` `ADMIN_USERNAME`, `ADMIN_PASSWORD` y un `SESSION_SECRET`
+aleatorio de al menos 32 caracteres. No publiques ese archivo ni secretos.
+Inicia el servidor:
+
+```bash
+uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
+Abre <http://127.0.0.1:8000>. Sin `AI_API_KEY` y `AI_MODEL`, la generación usa
+el modo de demostración. La aplicación FastAPI incluye autenticación de
+administrador, almacenamiento SQLite, generación de guiones, subtítulos SRT y
+exportación de proyectos. No renderiza video, audio ni modelos 3D por sí sola.
+Consulta [`NOX-CODE-v0.2.0/README.md`](NOX-CODE-v0.2.0/README.md) para más detalles
+de configuración, despliegue y límites funcionales.
+
+Pruebas de FastAPI, desde `NOX-CODE-v0.2.0/`:
+
+```bash
+pip install -r requirements-dev.txt
+pytest
 ```
